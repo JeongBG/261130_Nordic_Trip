@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>북유럽 겨울여행</title>
+  <meta name="description" content="2027.01.29–02.13 핀란드·덴마크 3인 여행: 일자별 일정, 지도, 숙소 예약 정보">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">🇫🇮 핀란드 → 🇩🇰 덴마크 · 성인 3명</p>
+      <h1>북유럽 겨울여행</h1>
+      <p class="period" id="period"></p>
+      <ol class="route" id="route"></ol>
+      <div class="stats" id="stats"></div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="라이트/다크 모드 전환">◐</button>
+  </header>
+
+  <nav class="day-nav" id="dayNav" aria-label="일자 선택"></nav>
+
+  <main class="layout">
+    <section class="schedule" id="schedule" aria-label="일자별 일정">
+      <h2 class="section-title">일자별 일정</h2>
+      <p class="notice" id="notice"></p>
+      <div id="days"></div>
+    </section>
+
+    <aside class="map-panel" aria-label="지도">
+      <div class="map-head">
+        <strong id="mapTitle">전체 루트</strong>
+        <button type="button" class="chip small" id="showAll">전체 보기</button>
+      </div>
+      <div id="map" role="region" aria-label="여행 지도"></div>
+      <div class="legend" id="legend"></div>
+      <ul class="map-places" id="mapPlaces"></ul>
+    </aside>
+  </main>
+
+  <section class="wide" id="stays" aria-label="숙소 추천">
+    <h2 class="section-title">숙소 추천 · 예약</h2>
+    <p class="muted">숙소 이동을 줄이려고 도시마다 한 곳에 계속 묵는 기준으로 골랐습니다(3인 가성비 숙소 + 조금 비싼 특별 숙소). 링크는 숙박 날짜·성인 3명 조건으로 hotels.com 검색을 엽니다.</p>
+    <div id="stayBlocks"></div>
+    <div class="agencies">
+      <h3>국내 여행사 · 예약 사이트</h3>
+      <p class="muted">숙소 카드의 "이름 복사"를 누른 뒤 아래 사이트의 해외호텔 검색창에 붙여넣으세요.</p>
+      <div class="agency-list" id="agencies"></div>
+    </div>
+  </section>
+
+  <section class="wide" aria-label="예산">
+    <h2 class="section-title">예상 경비 (1인)</h2>
+    <div class="table-wrap"><table class="budget" id="budget"></table></div>
+  </section>
+
+  <section class="wide" aria-label="여행 팁">
+    <h2 class="section-title">준비 & 팁</h2>
+    <div class="tips" id="tips"></div>
+  </section>
+
+  <footer class="footer">
+    가격·운영시간은 추정치이며 변동될 수 있습니다. 지도 © OpenFreeMap · OpenMapTiles · OpenStreetMap 기여자.
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin=""></script>
+  <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js" crossorigin=""></script>
+  <script src="js/data.js?v=12"></script>
+  <script src="js/app.js?v=12"></script>
+</body>
+</html>
