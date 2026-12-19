@@ -21,11 +21,11 @@ T.days.forEach((d, i) => {
   if (d.stay.type === 'hotel') ok(T.stays.some((s) => s.city === d.stay.city), `D${d.n} stay.city 연결`);
 });
 ok(T.days[0].dow === '금' && T.days[14].dow === '금', '1/29·2/12 금요일');
-ok(T.days.filter((d) => d.aurora).length === 5, '오로라 관측일 5일');
+ok(T.days.filter((d) => d.aurora).length === 3, '오로라 관측일 3일');
 
 // F2: 좌표 범위 (국가별 대략 바운딩박스)
-const BOX = { KR: [33, 39, 124, 132], FI: [59.5, 70.2, 19, 32], DK: [54.5, 57.8, 8, 13], SE: [55, 56.5, 12.5, 14.5] };
-const placeCountry = (p) => (p.lng > 100 ? 'KR' : p.lat > 59 ? 'FI' : p.lng > 12.7 ? 'SE' : 'DK');
+const BOX = { KR: [33, 39, 124, 132], FI: [60, 70.2, 19, 32], DK: [54.5, 57.8, 8, 13], SE: [55, 60, 12.5, 19.5] };
+const placeCountry = (p) => (p.lng > 100 ? 'KR' : p.lat > 60 ? 'FI' : p.lng > 12.7 ? 'SE' : 'DK');
 Object.entries(T.places).forEach(([id, p]) => {
   const [a, b, c, d] = BOX[placeCountry(p)];
   ok(p.lat >= a && p.lat <= b && p.lng >= c && p.lng <= d, `place ${id} 좌표 범위`);
@@ -33,7 +33,7 @@ Object.entries(T.places).forEach(([id, p]) => {
 });
 
 // F3: 숙소
-const CITY_BOX = { helsinki: [60.1, 60.35, 24.8, 25.1], rovaniemi: [66.4, 66.6, 25.6, 25.95], saariselka: [68.3, 68.5, 27.3, 27.5], copenhagen: [55.6, 55.75, 12.45, 12.7] };
+const CITY_BOX = { helsinki: [60.1, 60.35, 24.8, 25.1], rovaniemi: [66.4, 66.6, 25.6, 25.95], stockholm: [59.25, 59.4, 17.95, 18.15], copenhagen: [55.6, 55.75, 12.45, 12.7] };
 T.stays.forEach((st) => {
   const hs = T.hotels.filter((h) => h.city === st.city);
   ok(hs.length >= 2, `${st.label} 숙소 후보 2개 이상`);

@@ -36,7 +36,7 @@ type Day = { n: number; date: string /* YYYY-MM-DD */; dow: string; city: string
   stay: { type: 'hotel'|'train'|'flight'; city?: string /* Hotel.city key */; label: string };
   steps: Step[] };
 
-type Hotel = { id: string; city: 'helsinki'|'rovaniemi'|'saariselka'|'copenhagen'; name: string;
+type Hotel = { id: string; city: 'helsinki'|'rovaniemi'|'stockholm'|'copenhagen'; name: string;
   tier: 'value'|'special'; room: string; price: string; why: string[]; rating: string;
   lat: number; lng: number };
 

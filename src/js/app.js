@@ -35,7 +35,7 @@
     const stats = [
       [auroraNights + '박', '오로라 관측 기회'],
       [hotelNights + '박', '숙소 예약 필요'],
-      ['2개국+', '핀란드·덴마크(+스웨덴 선택)'],
+      ['3개국', '핀란드·스웨덴·덴마크'],
       [T.meta.people + '명', '성인']
     ];
     $('#stats').innerHTML = stats.map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
@@ -212,10 +212,9 @@
     // 전체 루트: [from, to, mode]
     const legs = [
       ['icn', 'hel', 'air'], ['hel', 'helCentral', 'ground'], ['helCentral', 'rovStation', 'ground'],
-      ['rovStation', 'saariselka', 'ground'], ['saariselka', 'ivalo', 'ground'], ['ivalo', 'hel', 'air'],
-      ['hel', 'cph', 'air'], ['cph', 'cphCentral', 'ground'],
-      ['cphCentral', 'frederiksborg', 'trip'], ['cphCentral', 'kronborg', 'trip'], ['cphCentral', 'odense', 'trip'],
-      ['cphCentral', 'malmo', 'trip'], ['cphCentral', 'viking', 'trip']
+      ['rovStation', 'rovAirport', 'ground'], ['rovAirport', 'arn', 'air'], ['arn', 'stoCentral', 'ground'],
+      ['stoCentral', 'cphCentral', 'ground'], ['cphCentral', 'cph', 'ground'], ['cph', 'hel', 'air'],
+      ['cphCentral', 'kronborg', 'trip'], ['kronborg', 'louisiana', 'trip']
     ];
     legs.forEach(([a, b, mode]) => {
       const pa = T.places[a], pb = T.places[b];
@@ -362,7 +361,7 @@
     });
     return 'https://kr.hotels.com/Hotel-Search?' + q.toString();
   }
-  function cityEn(c) { return { helsinki: 'Helsinki', rovaniemi: 'Rovaniemi', saariselka: 'Saariselkä', copenhagen: 'Copenhagen' }[c]; }
+  function cityEn(c) { return { helsinki: 'Helsinki', rovaniemi: 'Rovaniemi', stockholm: 'Stockholm', copenhagen: 'Copenhagen' }[c]; }
 
   function renderStays() {
     $('#stayBlocks').innerHTML = T.stays.map((st) => {
